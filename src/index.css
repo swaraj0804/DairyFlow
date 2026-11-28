@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+@theme {
+  /* Organic Bento design tokens */
+  --color-canvas: #FAF8F3;
+  --color-ink: #12261C;
+  --color-muted: #4A5E52;
+  --color-forest: #14452F;
+  --color-clover: #1F8A5B;
+  --color-mint-text: #B9EBD1;
+  --color-sage: #E6EFD9;
+  --color-butter: #E9B44C;
+  --color-butter-soft: #FBEFD2;
+  --color-butter-ink: #6B4A00;
+  --color-clay: #B8442F;
+  --color-clay-soft: #F6EBE7;
+  --color-line: #E8E4D8;
+  --color-surface: #FFFFFF;
+
+  /* Existing brand scale preserved */
+  --color-brand-50: #F0FDF5;
+  --color-brand-100: #D8F5E5;
+  --color-brand-200: #B9EBD1;
+  --color-brand-300: #8EE0B7;
+  --color-brand-400: #55C893;
+  --color-brand-500: #2AAB74;
+  --color-brand-600: #1F8A5B;
+  --color-brand-700: #14452F;
+  --color-brand-800: #0E3524;
+  --color-brand-900: #12261C;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces", ui-serif, Georgia, serif;
+}
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+html,
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe-area helpers for PWA standalone mode */
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 1.25rem);
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 1rem);
+}
+
+.bottom-nav-offset {
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
+}
+
+/* Elevation tokens: only floating nav, primary CTA, and desktop hover lift */
+.shadow-bento-nav {
+  box-shadow: 0 18px 36px -14px rgba(18, 38, 28, 0.3);
+}
+
+.shadow-bento-cta {
+  box-shadow: 0 16px 30px -12px rgba(20, 69, 47, 0.55);
+}
+
+.shadow-bento-lift {
+  box-shadow: 0 18px 32px -14px rgba(18, 38, 28, 0.28);
+}
+
+/* Clover focus ring for keyboard accessibility */
+.bento-focus:focus-visible,
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(31, 138, 91, 0.22);
+}
+
+.bento-input-focus:focus {
+  outline: none;
+  border-color: var(--color-clover);
+  box-shadow: 0 0 0 3px rgba(31, 138, 91, 0.18);
+}
+
+/* Momentum scrolling */
+.overflow-y-auto,
+.overflow-x-auto {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* Subtle shimmer for skeleton loaders */
+@keyframes bento-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.bento-skeleton {
+  background: linear-gradient(90deg, #F3EFE4 25%, #FAF8F3 50%, #F3EFE4 75%);
+  background-size: 200% 100%;
+  animation: bento-shimmer 1.6s ease-in-out infinite;
+}
+
+/* Sweeping scan beam for receipt OCR */
+@keyframes bento-scan-beam {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(420%);
+    opacity: 0.2;
+  }
+}
+
+.bento-scan-beam {
+  animation: bento-scan-beam 1.3s ease-in-out infinite;
+}
+
+/* Soft ripple ring for Auth logo */
+@keyframes bento-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.bento-ripple {
+  animation: bento-ripple 3s ease-out infinite;
+}
+
+/* Gentle idle float (Auth droplet & shift reminder clock only) */
+@keyframes bento-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.bento-float {
+  animation: bento-float 3s ease-in-out infinite;
+}
+
+/* Respect reduced motion across all CSS animations */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .bento-skeleton,
+  .bento-scan-beam,
+  .bento-ripple,
+  .bento-float {
+    animation: none !important;
+  }
+}
