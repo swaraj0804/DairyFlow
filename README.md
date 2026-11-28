@@ -167,6 +167,6 @@ The application starts on `http://localhost:3000`.
 ## Author
 
 **[Swaraj Jagatp]**
-- GitHub: `[@your-username](https://github.com/your-username)`
+- GitHub: `[@swaraj0804](https://github.com/swaraj0804)`
 - Live App: `[https://dairy--flow.vercel.app/](https://dairy--flow.vercel.app/)`
 - Contact: `[jagtapswaraj213@gmail.com]`
